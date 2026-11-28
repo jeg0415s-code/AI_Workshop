@@ -1,0 +1,137 @@
+{
+  "version": "2026-11-27",
+  "disclaimer": "처방 등록용 선택지 예시입니다. 앱은 약을 추천하거나 용량을 바꾸지 않습니다.",
+  "medication_categories": [
+    {
+      "code": "saba",
+      "name_ko": "속효성 베타2 작용제 (SABA)",
+      "role": "reliever",
+      "description": "급성 증상을 빠르게 완화",
+      "form": "mdi",
+      "carry_policy": "always",
+      "reminder_type": "carry"
+    },
+    {
+      "code": "ics_formoterol",
+      "name_ko": "흡입 스테로이드-포르모테롤 (ICS-포르모테롤)",
+      "role": "reliever_controller",
+      "description": "필요 시 완화제이자 조절 효과 (GINA 권장 1순위 완화제)",
+      "form": "dpi",
+      "carry_policy": "if_prescribed",
+      "reminder_type": "carry"
+    },
+    {
+      "code": "ics",
+      "name_ko": "흡입 스테로이드 (ICS)",
+      "role": "controller",
+      "description": "매일 기도 염증 조절",
+      "form": "mixed",
+      "carry_policy": "home_only",
+      "reminder_type": "dose_schedule"
+    },
+    {
+      "code": "ics_laba",
+      "name_ko": "흡입 스테로이드 + 지속성 베타2 작용제 (ICS+LABA)",
+      "role": "controller",
+      "description": "중등도 이상 매일 조절",
+      "form": "mixed",
+      "carry_policy": "home_only",
+      "reminder_type": "dose_schedule"
+    },
+    {
+      "code": "lama",
+      "name_ko": "지속성 항콜린제 (LAMA)",
+      "role": "add_on",
+      "description": "추가 조절 효과",
+      "form": "soft_mist",
+      "carry_policy": "home_only",
+      "reminder_type": "dose_schedule"
+    },
+    {
+      "code": "ltra",
+      "name_ko": "류코트리엔 조절제 (LTRA)",
+      "role": "add_on",
+      "description": "알레르기성·운동 유발 천식 보조",
+      "form": "oral",
+      "carry_policy": "home_only",
+      "reminder_type": "dose_schedule"
+    },
+    {
+      "code": "ocs",
+      "name_ko": "경구 스테로이드",
+      "role": "rescue",
+      "description": "급성 악화 시 단기 사용 (행동계획에 포함된 경우만)",
+      "form": "oral",
+      "carry_policy": "if_prescribed",
+      "reminder_type": "carry"
+    },
+    {
+      "code": "biologic",
+      "name_ko": "생물학적 제제",
+      "role": "add_on",
+      "description": "중증 천식 주사 치료",
+      "form": "injection",
+      "carry_policy": "clinic",
+      "reminder_type": "appointment"
+    },
+    {
+      "code": "theophylline",
+      "name_ko": "테오필린",
+      "role": "add_on",
+      "description": "보조 조절제 (최근 사용 감소)",
+      "form": "oral",
+      "carry_policy": "home_only",
+      "reminder_type": "dose_schedule"
+    },
+    {
+      "code": "antihistamine",
+      "name_ko": "항히스타민제",
+      "role": "comorbidity",
+      "description": "알레르기 비염 동반 시",
+      "form": "oral",
+      "carry_policy": "risk_day",
+      "reminder_type": "carry"
+    },
+    {
+      "code": "nasal_steroid",
+      "name_ko": "비강 스테로이드",
+      "role": "comorbidity",
+      "description": "알레르기 비염 동반 시",
+      "form": "nasal_spray",
+      "carry_policy": "home_only",
+      "reminder_type": "dose_schedule"
+    }
+  ],
+  "medications": [
+    { "id": "salbutamol", "category_code": "saba", "ingredient_ko": "살부타몰", "ingredient_en": "salbutamol", "brand_examples": ["벤토린"] },
+    { "id": "terbutaline", "category_code": "saba", "ingredient_ko": "터부탈린", "ingredient_en": "terbutaline", "brand_examples": [] },
+
+    { "id": "budesonide_formoterol", "category_code": "ics_formoterol", "ingredient_ko": "부데소니드/포르모테롤", "ingredient_en": "budesonide/formoterol", "brand_examples": ["심비코트"] },
+
+    { "id": "fluticasone", "category_code": "ics", "ingredient_ko": "플루티카손", "ingredient_en": "fluticasone", "brand_examples": [] },
+    { "id": "budesonide", "category_code": "ics", "ingredient_ko": "부데소니드", "ingredient_en": "budesonide", "brand_examples": [] },
+    { "id": "beclomethasone", "category_code": "ics", "ingredient_ko": "베클로메타손", "ingredient_en": "beclomethasone", "brand_examples": [] },
+
+    { "id": "fluticasone_salmeterol", "category_code": "ics_laba", "ingredient_ko": "플루티카손/살메테롤", "ingredient_en": "fluticasone/salmeterol", "brand_examples": ["세레타이드"] },
+    { "id": "fluticasone_vilanterol", "category_code": "ics_laba", "ingredient_ko": "플루티카손/빌란테롤", "ingredient_en": "fluticasone/vilanterol", "brand_examples": ["렐바"] },
+
+    { "id": "tiotropium", "category_code": "lama", "ingredient_ko": "티오트로피움", "ingredient_en": "tiotropium", "brand_examples": ["스피리바 레스피맷"] },
+
+    { "id": "montelukast", "category_code": "ltra", "ingredient_ko": "몬테루카스트", "ingredient_en": "montelukast", "brand_examples": ["싱귤레어"] },
+
+    { "id": "prednisolone", "category_code": "ocs", "ingredient_ko": "프레드니솔론", "ingredient_en": "prednisolone", "brand_examples": [] },
+
+    { "id": "omalizumab", "category_code": "biologic", "ingredient_ko": "오말리주맙", "ingredient_en": "omalizumab", "brand_examples": ["졸레어"] },
+    { "id": "mepolizumab", "category_code": "biologic", "ingredient_ko": "메폴리주맙", "ingredient_en": "mepolizumab", "brand_examples": ["누칼라"] },
+    { "id": "benralizumab", "category_code": "biologic", "ingredient_ko": "벤랄리주맙", "ingredient_en": "benralizumab", "brand_examples": ["파센라"] },
+    { "id": "dupilumab", "category_code": "biologic", "ingredient_ko": "두필루맙", "ingredient_en": "dupilumab", "brand_examples": ["듀피젠트"] },
+    { "id": "tezepelumab", "category_code": "biologic", "ingredient_ko": "테제펩루맙", "ingredient_en": "tezepelumab", "brand_examples": ["테즈스파이어"] },
+
+    { "id": "theophylline_sr", "category_code": "theophylline", "ingredient_ko": "테오필린 서방정", "ingredient_en": "theophylline SR", "brand_examples": [] },
+
+    { "id": "cetirizine", "category_code": "antihistamine", "ingredient_ko": "세티리진", "ingredient_en": "cetirizine", "brand_examples": [] },
+    { "id": "fexofenadine", "category_code": "antihistamine", "ingredient_ko": "펙소페나딘", "ingredient_en": "fexofenadine", "brand_examples": [] },
+
+    { "id": "mometasone_nasal", "category_code": "nasal_steroid", "ingredient_ko": "모메타손 (비강)", "ingredient_en": "mometasone nasal", "brand_examples": [] }
+  ]
+}

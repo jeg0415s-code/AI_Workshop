@@ -1,0 +1,33 @@
+{
+  "version": "2026-11-27",
+  "note": "PEF %는 사용자 개인 최고치(users.personal_best_pef) 대비 비율",
+  "action_zones": [
+    {
+      "code": "green",
+      "name_ko": "그린 (안정)",
+      "pef_min_pct": 80,
+      "pef_max_pct": null,
+      "signs": ["증상 없음", "일상활동 가능", "숙면"],
+      "action": "평소처럼 조절제 사용",
+      "call_emergency": false
+    },
+    {
+      "code": "yellow",
+      "name_ko": "옐로 (주의)",
+      "pef_min_pct": 50,
+      "pef_max_pct": 79,
+      "signs": ["기침", "쌕쌕거림", "가슴 답답함", "야간 각성"],
+      "action": "완화제 사용, 천식 행동계획 확인, 주치의 연락",
+      "call_emergency": false
+    },
+    {
+      "code": "red",
+      "name_ko": "레드 (응급)",
+      "pef_min_pct": null,
+      "pef_max_pct": 49,
+      "signs": ["말하기 힘듦", "입술·손톱이 파래짐", "완화제 효과 없음", "호흡 곤란"],
+      "action": "완화제 사용 후 즉시 119 신고",
+      "call_emergency": true
+    }
+  ]
+}

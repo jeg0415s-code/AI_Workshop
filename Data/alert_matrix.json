@@ -1,0 +1,26 @@
+{
+  "version": "2026-11-27",
+  "note": "alert_group은 severity_levels.alert_group (low=1~2단계, mid=3단계, high=4~5단계). 최종 체크리스트 = matrix items ∪ items.json 규칙 매칭 결과 (requires_flag·min_severity 필터 적용) ∪ 사용자 처방약 중 carry 대상.",
+  "alert_matrix": [
+    { "id": "low_low", "alert_group": "low", "risk_level": "low", "send_alert": false, "advice_ko": null, "notify_guardian": false, "prompt_pef": false, "items": [] },
+    { "id": "low_moderate", "alert_group": "low", "risk_level": "moderate", "send_alert": true, "advice_ko": "완화제와 마스크를 챙기세요.", "notify_guardian": false, "prompt_pef": false, "items": ["reliever_inhaler", "kf94_mask"] },
+    { "id": "low_high", "alert_group": "low", "risk_level": "high", "send_alert": true, "advice_ko": "야외활동을 줄이고 완화제·KF94·보온용품을 챙기세요.", "notify_guardian": false, "prompt_pef": false, "items": ["reliever_inhaler", "kf94_mask", "neck_warmer", "warm_outerwear"] },
+
+    { "id": "mid_low", "alert_group": "mid", "risk_level": "low", "send_alert": true, "advice_ko": "오늘 조절제 복용을 잊지 마세요.", "notify_guardian": false, "prompt_pef": false, "items": [] },
+    { "id": "mid_moderate", "alert_group": "mid", "risk_level": "moderate", "send_alert": true, "advice_ko": "완화제·마스크·행동계획 카드를 챙기세요.", "notify_guardian": false, "prompt_pef": false, "items": ["reliever_inhaler", "kf94_mask", "action_plan_card"] },
+    { "id": "mid_high", "alert_group": "mid", "risk_level": "high", "send_alert": true, "advice_ko": "외출 시간을 줄이고, 외출 전 최대호기유속을 측정하세요.", "notify_guardian": false, "prompt_pef": true, "items": ["reliever_inhaler", "kf94_mask", "action_plan_card", "peak_flow_meter"] },
+
+    { "id": "high_low", "alert_group": "high", "risk_level": "low", "send_alert": true, "advice_ko": "조절제를 복용하고 완화제를 휴대하세요.", "notify_guardian": false, "prompt_pef": false, "items": ["reliever_inhaler", "medical_id_card"] },
+    { "id": "high_moderate", "alert_group": "high", "risk_level": "moderate", "send_alert": true, "advice_ko": "완화제·최대호기유속계·의료정보카드를 챙기세요.", "notify_guardian": false, "prompt_pef": true, "items": ["reliever_inhaler", "kf94_mask", "action_plan_card", "peak_flow_meter", "medical_id_card"] },
+    { "id": "high_high", "alert_group": "high", "risk_level": "high", "send_alert": true, "advice_ko": "가능하면 외출을 자제하세요. 외출 시 응급 물품을 모두 챙기세요.", "notify_guardian": true, "prompt_pef": true, "items": ["reliever_inhaler", "spare_inhaler", "kf94_mask", "action_plan_card", "peak_flow_meter", "medical_id_card", "pulse_oximeter"] }
+  ],
+  "alert_schedules": [
+    { "code": "eve_before", "name_ko": "전날 저녁 예보 알림", "trigger_type": "cron", "cron": "0 21 * * *", "event": null, "template_ko": "내일 {conditions} → {items} 챙기세요" },
+    { "code": "morning", "name_ko": "당일 아침 체크리스트", "trigger_type": "cron", "cron": "0 7 * * *", "event": null, "template_ko": "오늘 외출 전 체크리스트: {items}" },
+    { "code": "realtime", "name_ko": "실시간 특보 알림", "trigger_type": "event", "cron": null, "event": "weather_warning_issued", "template_ko": "[특보] {warning} 발령 — {advice}" },
+    { "code": "dose", "name_ko": "조절제 복용 알림", "trigger_type": "event", "cron": null, "event": "user_medication_dose_time", "template_ko": "{medication} 복용 시간입니다" },
+    { "code": "refill", "name_ko": "흡입기 잔량/유효기간 알림", "trigger_type": "event", "cron": null, "event": "inhaler_low_or_expiring", "template_ko": "{medication} 잔량 {remaining}회 / 유효기간 {expires_on} — 재처방을 확인하세요" },
+    { "code": "appointment", "name_ko": "주사·진료 일정 알림", "trigger_type": "event", "cron": null, "event": "biologic_injection_due", "template_ko": "{medication} 주사 예정일입니다 ({date})" },
+    { "code": "weekly", "name_ko": "주간 위험일 요약", "trigger_type": "cron", "cron": "0 8 * * 1", "event": null, "template_ko": "이번 주 위험일: {risk_days}" }
+  ]
+}

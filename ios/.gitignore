@@ -1,0 +1,7 @@
+# 공공데이터포털 인증키 (Secrets.example.plist 를 복사해 사용)
+AsthmaAlert/Resources/Secrets.plist
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+scripts/icon_preview.png

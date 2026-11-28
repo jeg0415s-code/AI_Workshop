@@ -1,0 +1,25 @@
+{
+  "version": "2026-11-27",
+  "note": "conditions: weather_conditions.code, 'any' = 모든 위험일, 'always' = 날씨 무관 항상, 'long_outing' = 장시간 외출/여행",
+  "items": [
+    { "id": "reliever_inhaler", "name_ko": "완화제 흡입기", "purpose": "급성 증상 대응", "always_carry": true, "min_severity": 1, "requires_flag": null, "linked_med_categories": ["saba", "ics_formoterol"], "min_risk_level": "any", "conditions": ["always"] },
+    { "id": "spacer", "name_ko": "스페이서 (흡입 보조기)", "purpose": "흡입 효율 향상 (특히 아이·노인)", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": ["saba"], "min_risk_level": "moderate", "conditions": ["any"] },
+    { "id": "spare_inhaler", "name_ko": "여분 흡입기 / 잔량 확인", "purpose": "약 소진 방지", "always_carry": false, "min_severity": 3, "requires_flag": null, "linked_med_categories": ["saba", "ics_formoterol"], "min_risk_level": "moderate", "conditions": ["long_outing"] },
+    { "id": "kf94_mask", "name_ko": "KF94 마스크", "purpose": "미세먼지·황사·꽃가루 차단", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["pm25", "pm10", "yellow_dust", "pollen", "thunderstorm"] },
+    { "id": "neck_warmer", "name_ko": "넥워머 / 목도리 / 일반 마스크", "purpose": "찬 공기를 데워서 흡입", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["cold", "temp_swing"] },
+    { "id": "warm_outerwear", "name_ko": "보온 외투 / 여벌옷", "purpose": "체온 유지", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["cold", "temp_swing"] },
+    { "id": "warm_water", "name_ko": "따뜻한 물 (텀블러)", "purpose": "기도 수분 유지", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["cold", "dry"] },
+    { "id": "peak_flow_meter", "name_ko": "휴대용 최대호기유속계", "purpose": "폐 기능 자가 측정", "always_carry": false, "min_severity": 3, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["any"] },
+    { "id": "action_plan_card", "name_ko": "천식 행동계획 카드", "purpose": "악화 시 행동 지침", "always_carry": false, "min_severity": 2, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["any"] },
+    { "id": "medical_id_card", "name_ko": "의료정보 카드 / 응급연락처", "purpose": "응급 상황에서 신원·병력 확인", "always_carry": true, "min_severity": 4, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "any", "conditions": ["always"] },
+    { "id": "antihistamine_pack", "name_ko": "항히스타민제 / 비강 스프레이", "purpose": "알레르기 비염 동반 시 증상 완화", "always_carry": false, "min_severity": 1, "requires_flag": "allergic_rhinitis", "linked_med_categories": ["antihistamine", "nasal_steroid"], "min_risk_level": "moderate", "conditions": ["pollen", "yellow_dust", "thunderstorm"] },
+    { "id": "saline_rinse", "name_ko": "식염수 (코 세척용)", "purpose": "귀가 후 코 세척", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["pm25", "pm10", "yellow_dust", "pollen"] },
+    { "id": "sunglasses_hat", "name_ko": "선글라스 / 모자", "purpose": "꽃가루가 눈·머리에 붙는 것 줄임", "always_carry": false, "min_severity": 1, "requires_flag": "allergic_rhinitis", "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["pollen"] },
+    { "id": "hand_sanitizer", "name_ko": "물티슈 / 손소독제", "purpose": "감기 예방 (감염은 악화의 주요 원인)", "always_carry": false, "min_severity": 1, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "moderate", "conditions": ["cold", "temp_swing"] },
+    { "id": "portable_nebulizer", "name_ko": "휴대용 네뷸라이저", "purpose": "흡입기 사용이 어려울 때", "always_carry": false, "min_severity": 5, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "high", "conditions": ["any"] },
+    { "id": "portable_nebulizer_child", "name_ko": "휴대용 네뷸라이저 (소아)", "purpose": "소아 흡입기 사용이 어려울 때", "always_carry": false, "min_severity": 3, "requires_flag": "child", "linked_med_categories": null, "min_risk_level": "high", "conditions": ["any"] },
+    { "id": "pulse_oximeter", "name_ko": "산소포화도 측정기", "purpose": "악화 정도 판단", "always_carry": false, "min_severity": 4, "requires_flag": null, "linked_med_categories": null, "min_risk_level": "high", "conditions": ["any"] },
+    { "id": "oral_steroid_pack", "name_ko": "경구 스테로이드 (처방분)", "purpose": "행동계획에 따른 응급 복용", "always_carry": false, "min_severity": 5, "requires_flag": "ocs_in_action_plan", "linked_med_categories": ["ocs"], "min_risk_level": "high", "conditions": ["long_outing"] },
+    { "id": "epinephrine_autoinjector", "name_ko": "에피네프린 자가주사기", "purpose": "아나필락시스 대비", "always_carry": true, "min_severity": 1, "requires_flag": "anaphylaxis_history", "linked_med_categories": null, "min_risk_level": "any", "conditions": ["always"] }
+  ]
+}

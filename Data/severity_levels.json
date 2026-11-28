@@ -1,0 +1,80 @@
+{
+  "version": "2026-11-27",
+  "source": "GINA 2024 치료 단계 단순화",
+  "severity_levels": [
+    {
+      "level": 1,
+      "code": "mild_intermittent",
+      "name_ko": "경증 간헐성",
+      "gina_step": 1,
+      "alert_group": "low",
+      "symptom_description": "증상 주 2회 미만, 야간 각성 없음",
+      "controller_summary": "없음",
+      "reliever_summary": "필요할 때 저용량 ICS-포르모테롤"
+    },
+    {
+      "level": 2,
+      "code": "mild_persistent",
+      "name_ko": "경증 지속성",
+      "gina_step": 2,
+      "alert_group": "low",
+      "symptom_description": "증상 주 2회 이상, 매일은 아님",
+      "controller_summary": "저용량 ICS (또는 필요할 때 ICS-포르모테롤)",
+      "reliever_summary": "ICS-포르모테롤 또는 SABA"
+    },
+    {
+      "level": 3,
+      "code": "moderate",
+      "name_ko": "중등도",
+      "gina_step": 3,
+      "alert_group": "mid",
+      "symptom_description": "거의 매일 증상, 야간 각성 주 1회 이상",
+      "controller_summary": "저용량 ICS+LABA (MART)",
+      "reliever_summary": "ICS-포르모테롤"
+    },
+    {
+      "level": 4,
+      "code": "moderate_severe",
+      "name_ko": "중등도~중증",
+      "gina_step": 4,
+      "alert_group": "high",
+      "symptom_description": "매일 증상, 활동 제한",
+      "controller_summary": "중간 용량 ICS+LABA ± LAMA/LTRA",
+      "reliever_summary": "ICS-포르모테롤 또는 SABA"
+    },
+    {
+      "level": 5,
+      "code": "severe",
+      "name_ko": "중증",
+      "gina_step": 5,
+      "alert_group": "high",
+      "symptom_description": "지속적 증상, 잦은 악화",
+      "controller_summary": "고용량 ICS+LABA + LAMA + 생물학적 제제",
+      "reliever_summary": "완화제 + 행동계획에 따른 경구 스테로이드"
+    }
+  ],
+  "severity_medication_categories": [
+    { "severity_level": 1, "category_code": "ics_formoterol", "usage": "reliever" },
+
+    { "severity_level": 2, "category_code": "ics", "usage": "controller" },
+    { "severity_level": 2, "category_code": "ics_formoterol", "usage": "reliever" },
+    { "severity_level": 2, "category_code": "saba", "usage": "reliever" },
+
+    { "severity_level": 3, "category_code": "ics_formoterol", "usage": "controller" },
+    { "severity_level": 3, "category_code": "ics_laba", "usage": "controller" },
+    { "severity_level": 3, "category_code": "ics_formoterol", "usage": "reliever" },
+
+    { "severity_level": 4, "category_code": "ics_laba", "usage": "controller" },
+    { "severity_level": 4, "category_code": "lama", "usage": "add_on" },
+    { "severity_level": 4, "category_code": "ltra", "usage": "add_on" },
+    { "severity_level": 4, "category_code": "ics_formoterol", "usage": "reliever" },
+    { "severity_level": 4, "category_code": "saba", "usage": "reliever" },
+
+    { "severity_level": 5, "category_code": "ics_laba", "usage": "controller" },
+    { "severity_level": 5, "category_code": "lama", "usage": "add_on" },
+    { "severity_level": 5, "category_code": "biologic", "usage": "add_on" },
+    { "severity_level": 5, "category_code": "ics_formoterol", "usage": "reliever" },
+    { "severity_level": 5, "category_code": "saba", "usage": "reliever" },
+    { "severity_level": 5, "category_code": "ocs", "usage": "rescue" }
+  ]
+}
